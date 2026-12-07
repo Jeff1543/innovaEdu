@@ -1,0 +1,161 @@
+/* ===== Murid & Invoice (portal pengajar) dan invoice untuk orang tua =====
+   Pakai warna & huruf yang sama dengan beranda.css (tema .wr). Awalan iv- agar tidak bentrok. */
+
+.iv-main { padding: 40px 0 96px; }
+.iv-sub { font-size: 14px; color: var(--mut); }
+.iv-h1 { font-size: clamp(34px, 5vw, 56px); margin: 12px 0 0; }
+.wr .iv-lead { margin: 10px 0 0; max-width: 60ch; }
+.iv-muted { color: var(--mut); font-weight: 700; font-size: 14px; }
+.iv-link { background: none; border: 0; padding: 0; text-decoration: underline; font: 800 13px Nunito, sans-serif; color: var(--mut); cursor: pointer; }
+.wr .iv-kosong-besar { margin: 8px 0 0; padding: 28px; background: #fff; border: 2px dashed var(--ink); border-radius: 22px; color: var(--mut); font-weight: 700; }
+
+/* pilih bulan + ringkasan */
+.iv-bulan { display: flex; align-items: center; gap: 14px; margin: 32px 0 14px; }
+.iv-bulan h2 { font-size: clamp(24px, 3.4vw, 32px); }
+.iv-bulan a, .iv-bulan span { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; }
+.iv-bulan a { border: 2px solid var(--ink); background: #fff; font: 600 22px/1 Fredoka, sans-serif; }
+.iv-bulan a:hover { background: var(--y); }
+.wr .iv-sum { display: flex; flex-wrap: wrap; gap: 8px 0; margin: 0 0 22px; color: var(--mut); font-weight: 700; }
+.iv-sum span { padding-right: 18px; margin-right: 18px; border-right: 2px solid #eadfca; }
+.iv-sum span:last-child { border: 0; margin: 0; padding: 0; }
+.iv-sum b { margin-right: 4px; font: 600 21px Fredoka, sans-serif; color: var(--ink); }
+
+/* daftar murid */
+.iv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.iv-row { display: grid; grid-template-columns: minmax(130px, .8fr) minmax(250px, 1.4fr) minmax(200px, 1.4fr) 190px; gap: 18px 28px; align-items: start; padding: 20px 22px; background: #fff; border: 2px solid var(--ink); border-radius: 22px; }
+.iv-who b { display: block; font: 600 21px/1.15 Fredoka, sans-serif; }
+.iv-who span { color: var(--mut); font-size: 14px; font-weight: 700; }
+.iv-les { display: grid; gap: 8px; }
+.iv-les-item { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; }
+.iv-les-item > span { font-weight: 800; font-size: 14px; }
+.iv-harga { padding: 0 0 1px; border: 0; border-bottom: 2px dashed var(--ink); background: none; font: 800 14px Nunito, sans-serif; color: var(--ink); cursor: pointer; }
+.iv-harga small { margin-left: 4px; color: var(--mut); font-weight: 700; }
+.iv-harga.kosong { color: #b3341f; border-bottom-color: #b3341f; }
+.iv-harga-edit { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; }
+.iv-harga-edit label, .iv-table .hg label { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; }
+.iv-harga-edit label { padding: 4px 10px; border: 2px solid var(--ink); border-radius: 12px; background: var(--bg); }
+.iv-harga-edit input { width: 96px; border: 0; background: none; outline: 0; font: 700 16px Nunito, sans-serif; color: var(--ink); }
+.iv-harga-edit small { flex-basis: 100%; color: #b3341f; font-weight: 700; }
+.wr .iv-hadir p { margin: 0 0 8px; color: var(--mut); font-weight: 700; }
+.wr .iv-hadir p b { margin-right: 2px; font: 600 21px Fredoka, sans-serif; color: var(--ink); }
+.iv-dates { display: flex; flex-wrap: wrap; gap: 6px; }
+.iv-dates span { padding: 1px 10px; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--bg); font-size: 13px; font-weight: 700; }
+.iv-warn { display: block; margin-top: 8px; color: #9a3412; font-weight: 700; }
+.iv-warn a { text-decoration: underline; }
+.wr .iv-warn.box { margin: 0; padding: 10px 12px; background: #fff1d6; border: 2px solid #e8b04a; border-radius: 14px; font-size: 14px; }
+.iv-aksi { display: grid; gap: 8px; justify-items: start; }
+.iv-aksi strong { font: 600 25px Fredoka, sans-serif; }
+
+/* halaman periksa invoice */
+.iv-editgrid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; grid-template-rows: auto auto 1fr; gap: 18px 32px; margin-top: 28px; align-items: start; }
+.iv-paperwrap { grid-column: 1; grid-row: 1 / span 3; min-width: 0; }
+.iv-side { grid-column: 2; grid-row: 1; display: grid; gap: 14px; }
+.iv-actions { grid-column: 2; grid-row: 2; display: grid; gap: 10px; }
+.wr .iv-status { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin: 0; }
+.iv-status small, .iv-msg { font-weight: 700; color: var(--mut); }
+.iv-field { display: grid; gap: 6px; font-weight: 800; font-size: 14px; }
+.iv-field input { padding: 11px 14px; border: 2px solid var(--ink); border-radius: 14px; background: #fff; font: 600 16px Nunito, sans-serif; color: var(--ink); }
+.iv-field small { color: var(--mut); font-weight: 700; }
+.iv-sec { display: flex; flex-wrap: wrap; gap: 8px; }
+.iv-actions .wr-btn[disabled] { opacity: .45; cursor: not-allowed; box-shadow: none; transform: none; }
+.iv-selesai { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; }
+.iv-selesai input { min-width: 200px; padding: 6px 12px; border: 2px solid var(--ink); border-radius: 12px; background: var(--bg); font: 600 14px Nunito, sans-serif; color: var(--ink); }
+
+/* lembar invoice (dipakai editor dan halaman orang tua) */
+.iv-paper { padding: clamp(20px, 4vw, 44px); background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 18px; }
+.iv-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding-bottom: 20px; border-bottom: 2px solid var(--ink); }
+.iv-logo { display: inline; font: 600 27px/1.2 Fredoka, sans-serif; background: linear-gradient(transparent 62%, var(--y) 62%); }
+.iv-head small { display: block; margin-top: 8px; color: var(--mut); font-size: 13px; font-weight: 700; }
+.iv-title { text-align: right; }
+.wr .iv-title h1 { margin: 0; font: 800 13px Nunito, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--mut); }
+.wr .iv-title span { display: block; margin-top: 4px; font: 800 18px Nunito, sans-serif; font-variant-numeric: tabular-nums; }
+.wr .iv-draf { margin: 18px 0 0; padding: 8px 14px; background: #fff8e0; border: 2px dashed var(--ink); border-radius: 12px; font-weight: 800; font-size: 14px; }
+.iv-meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 24px; margin: 24px 0 28px; }
+.iv-meta dt { margin-bottom: 4px; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); }
+.iv-meta dd { margin: 0; line-height: 1.5; font-weight: 600; overflow-wrap: anywhere; }
+
+.iv-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.iv-table th { padding: 0 10px 10px 0; text-align: left; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); border-bottom: 2px solid var(--ink); }
+.iv-table td { padding: 12px 10px 12px 0; vertical-align: top; border-bottom: 1px solid #eadfca; }
+.iv-table .r { padding-right: 0; text-align: right; white-space: nowrap; }
+.iv-table .no { width: 36px; color: var(--mut); }
+.iv-table .tg { white-space: nowrap; font-weight: 700; }
+.iv-table td.mt { width: 99%; }
+.iv-table td.mp { white-space: nowrap; padding-right: 14px; }
+.iv-table tfoot th, .iv-table tfoot td { padding: 16px 0 0; border-top: 2px solid var(--ink); border-bottom: 0; }
+.iv-table tfoot th { text-align: right; padding-right: 14px; font-size: 15px; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.iv-table tfoot td { font: 600 26px Fredoka, sans-serif; }
+.iv-kosong { color: var(--mut); }
+.iv-table input, .iv-note textarea { width: 100%; padding: 7px 10px; background: var(--bg); border: 2px solid #eadfca; border-radius: 10px; font: 600 15px Nunito, sans-serif; color: var(--ink); }
+.iv-table input:focus, .iv-note textarea:focus { outline: 0; background: #fff; border-color: var(--ink); }
+.iv-table .hg input { width: 108px; text-align: right; }
+.iv-table .hg label { color: var(--mut); }
+.iv-note { margin-top: 26px; }
+.iv-note h2 { margin-bottom: 8px; font: 800 12px Nunito, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); }
+.wr .iv-note p { margin: 0; white-space: pre-line; }
+.iv-note textarea { resize: vertical; }
+.iv-foot { margin-top: 32px; padding-top: 16px; border-top: 1px solid #eadfca; color: var(--mut); font-size: 13px; font-weight: 700; }
+
+/* halaman untuk orang tua */
+.iv-public { padding: 32px 0 56px; }
+.iv-publicwrap { width: min(820px, 100% - 32px); margin: 0 auto; }
+.wr .iv-publicbar { margin: 18px 0 0; display: flex; justify-content: center; }
+
+/* tagihan di portal siswa */
+.iv-tagihan { margin-top: 36px; }
+.iv-tagihan h2 { font-size: 28px; margin-bottom: 12px; }
+.iv-tagihan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.iv-tagihan a { display: flex; justify-content: space-between; gap: 12px; padding: 14px 18px; background: #fff; border: 2px solid var(--ink); border-radius: 16px; font-weight: 800; }
+.iv-tagihan a:hover { background: var(--y); }
+
+/* tombol kecil melayang (Keluar / pindah role) tidak perlu di halaman periksa invoice */
+.iv-editor ~ [data-roleswitch] { display: none; }
+a.wr-tab { display: inline-block; text-decoration: none; background: var(--y); }
+.wr .wr-card.wr-c { background: var(--c); }
+
+@media (max-width: 1020px) {
+  .iv-row { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 900px) {
+  .iv-editgrid { grid-template-columns: minmax(0, 1fr); }
+  .iv-editgrid { grid-template-rows: none; }
+  .iv-paperwrap, .iv-side, .iv-actions { grid-column: 1; grid-row: auto; }
+  .iv-actions { position: sticky; bottom: 0; z-index: 20; margin: 0 -20px; padding: 12px 20px 14px; background: var(--bg); border-top: 2px solid var(--ink); }
+  .iv-actions .wr-btn:not(.sm) { width: 100%; }
+}
+@media (max-width: 700px) {
+  .iv-meta { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .iv-main { padding: 28px 0 72px; }
+  .iv-sum { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .iv-sum span { padding: 0; margin: 0; border: 0; }
+  .iv-row { grid-template-columns: 1fr; gap: 14px; padding: 18px; }
+  .iv-row > div + div { padding-top: 14px; border-top: 1px solid #eadfca; }
+  .iv-head { flex-direction: column; }
+  .iv-title { text-align: left; }
+  .iv-table thead { display: none; }
+  .iv-table, .iv-table tbody, .iv-table tfoot { display: block; }
+  .iv-table tbody tr { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "tg hg" "mp hg" "mt mt"; gap: 2px 12px; padding: 12px 0; border-bottom: 1px solid #eadfca; }
+  .iv-table tbody td { display: block; padding: 0; border: 0; }
+  .iv-table td.no { display: none; }
+  .iv-table td.tg { grid-area: tg; }
+  .iv-table td.mp { grid-area: mp; color: var(--mut); padding: 0; }
+  .iv-table td.mt { grid-area: mt; margin-top: 6px; width: auto; }
+  .iv-table td.hg { grid-area: hg; align-self: center; }
+  .iv-table td[colspan] { grid-column: 1 / -1; }
+  .iv-table tfoot tr { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 2px solid var(--ink); }
+  .iv-table tfoot th, .iv-table tfoot td { padding: 0; border: 0; }
+  .iv-table tfoot th { text-align: left; }
+  .iv-table .hg input { width: 96px; }
+  .iv-selesai input { min-width: 0; flex: 1 1 180px; }
+}
+
+@media print {
+  .wr { background: #fff; }
+  .wr-nav, .iv-noprint, [data-roleswitch] { display: none !important; }
+  .iv-public { padding: 0; }
+  .iv-publicwrap { width: 100%; }
+  .iv-paper { padding: 0; border: 0; border-radius: 0; }
+  .iv-table tr { break-inside: avoid; }
+}

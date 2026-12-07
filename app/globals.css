@@ -7,7 +7,7 @@ button { cursor: pointer; }
 h1, h2, h3, p { margin: 0; }
 
 /* ===== Layout dashboard admin ===== */
-.dashboard-layout { display: grid; grid-template-columns: 270px 1fr; min-height: 100vh; }
+.dashboard-layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); min-height: 100vh; }
 .sidebar { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 24px 18px; background: #111c38; color: #fff; overflow-y: auto; }
 .brand { display: flex; align-items: center; gap: 12px; }
 .brand h2 { font-size: 20px; }
@@ -39,7 +39,8 @@ h1, h2, h3, p { margin: 0; }
 .icon-button { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 2px solid #eadfca; background: #fff; }
 .notification-dot { position: absolute; top: 8px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: #ff6b6b; }
 
-.page-container { padding: 8px 32px 88px; display: grid; gap: 24px; align-content: start; }
+.page-container { padding: 8px 32px 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-content: start; }
+.page-container > * { min-width: 0; }
 .welcome-section, .student-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .eyebrow { font-size: 12px; letter-spacing: .06em; color: #5d6785; margin-bottom: 6px; }
 .welcome-description { color: #5d6785; margin-top: 6px; max-width: 60ch; }
@@ -70,8 +71,8 @@ h1, h2, h3, p { margin: 0; }
 .text-link { font-size: 13px; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
 .muted-text { color: #5d6785; font-size: 13px; }
 
-.middle-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 18px; }
-.bottom-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+.middle-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 18px; }
+.bottom-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
 .revenue-summary { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
 .revenue-summary h2 { font-size: 30px; }
 
@@ -161,13 +162,33 @@ a.quick-item:hover { background: #ffefc2; transform: translateX(2px); }
 .detail-grid span { font-size: 12px; color: #5d6785; }
 
 @media (max-width: 960px) {
-  .dashboard-layout { grid-template-columns: 1fr; }
+  .dashboard-layout { grid-template-columns: minmax(0, 1fr); }
   .sidebar { display: none; }
   .mobile-brand { display: flex; }
   .breadcrumb, .search-box { display: none; }
-  .middle-grid { grid-template-columns: 1fr; }
+  .middle-grid { grid-template-columns: minmax(0, 1fr); }
   .topbar, .page-container { padding-left: 16px; padding-right: 16px; }
 }
 @media (max-width: 560px) {
   .form-grid, .detail-grid { grid-template-columns: 1fr; }
 }
+
+/* ===== Menu profil, lonceng, menu HP ===== */
+.pm { position: relative; }
+button.sidebar-profile, button.topbar-user { border: 0; background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+button.sidebar-profile { width: 100%; background: rgba(255,255,255,.06); transition: background .15s; }
+button.sidebar-profile:hover { background: rgba(255,255,255,.14); }
+button.topbar-user { padding: 4px 10px 4px 4px; border-radius: 999px; transition: background .15s; }
+button.topbar-user:hover { background: #fff1cc; }
+.pm-menu { position: absolute; z-index: 60; min-width: 220px; display: grid; gap: 2px; padding: 6px; background: #fff; color: #1d2b4f; border: 2px solid #1d2b4f; border-radius: 16px; box-shadow: 0 6px 0 rgba(29,43,79,.12); }
+.pm-side .pm-menu { left: 0; right: 0; bottom: calc(100% + 8px); }
+.pm-top .pm-menu { right: 0; top: calc(100% + 8px); }
+.pm-menu a { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; font-weight: 700; font-size: 13px; }
+.pm-menu a:hover { background: #fff1cc; }
+.pm-menu hr { width: 100%; border: 0; border-top: 1px solid #eadfca; margin: 4px 0; }
+.pm-menu .pm-danger { color: #d64545; }
+.pm-empty { padding: 10px 12px; font-size: 13px; color: #5d6785; }
+.drawer { position: fixed; inset: 0; z-index: 300; background: rgba(17,28,56,.55); }
+.drawer-panel { width: min(300px, 86vw); height: 100%; overflow-y: auto; display: grid; align-content: start; gap: 18px; padding: 20px 16px; background: #111c38; color: #fff; }
+.drawer-head { display: flex; align-items: center; justify-content: space-between; font: 600 20px Fredoka, sans-serif; }
+.mobile-brand .icon-button { color: #1d2b4f; }

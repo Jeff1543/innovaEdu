@@ -60,10 +60,11 @@ export async function tanggapi(id: number, setuju: boolean) {
   return error ? error.message : (data as string);
 }
 
-export async function selesaikan(id: number) {
+// Tandai pertemuan selesai; materi (belajar apa hari ini) boleh dikosongkan dan bisa diisi nanti saat memeriksa invoice.
+export async function selesaikan(id: number, materi?: string) {
   const u = await currentUser();
   if (!u) return "Belum login";
-  const { data, error } = await u.sb.rpc("selesaikan_sesi", { sid: id });
+  const { data, error } = await u.sb.rpc("selesaikan_sesi", { sid: id, teks: (materi ?? "").trim().slice(0, 200) || null });
   segarkan();
   return error ? error.message : (data as string);
 }

@@ -6,6 +6,8 @@ import type { FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { simpanPengajar, hapusPengajar } from "../aksi";
 import { AdminSidebar } from "../_sidebar";
+import { MobileNav } from "../MobileNav";
+import { ProfileMenu } from "../ProfileMenu";
 import Link from "next/link";
 import {
   Search,
@@ -241,6 +243,7 @@ export default function TeacherPage({ teachers }: { teachers: Teacher[] }) {
 
       <section className="main-content">
         <header className="topbar">
+          <MobileNav />
           <div className="breadcrumb">
             <Link href="/admin">Dashboard</Link>
             <span>/</span>
@@ -248,13 +251,7 @@ export default function TeacherPage({ teachers }: { teachers: Teacher[] }) {
           </div>
 
           <div className="topbar-right">
-            <div className="topbar-user">
-              <div className="avatar admin-avatar">A</div>
-              <div className="profile-info">
-                <strong>Administrator</strong>
-                <span>Owner</span>
-              </div>
-            </div>
+            <ProfileMenu variant="topbar" />
           </div>
         </header>
 

@@ -8,7 +8,7 @@ import { GraduationCap, UploadCloud } from "lucide-react";
 import { GantiJadwal, Permintaan } from "../_components/Reschedule";
 import type { Req } from "../_components/Reschedule";
 import { useRouter } from "next/navigation";
-import { selesaikan } from "../aksi";
+import { TandaiSelesai } from "../_components/TandaiSelesai";
 import { supabaseBrowser } from "../lib/supabase/client";
 
 type Sesi = { id: number; tgl: string; jam: string; siswa: string; mapel: string; lokasi: string; fee: number; selesai: boolean; bisaSelesai: boolean; docs: string[] };
@@ -70,14 +70,18 @@ export default function Portal({ sesi, riwayat, permintaan, nama, bulan }: { ses
           {[["jadwal", "Jadwal mengajar"], ["pendapatan", "Pendapatan"], ["dok", "Dokumentasi"]].map(([k, l]) => (
             <button key={k} role="tab" aria-selected={tab === k} className="wr-tab" onClick={() => setTab(k)}>{l}</button>
           ))}
+          <Link href="/portal/invoice" className="wr-tab">Murid &amp; Invoice</Link>
         </div>
 
         {tab === "jadwal" && (
           <div className="pt-table-wrap"><table className="pt-table">
             <thead><tr>{["Tanggal", "Jam", "Siswa / kelas", "Mapel", "Lokasi", "Honor", "Status", "Aksi"].map((h) => <th key={h}>{h.toUpperCase()}</th>)}</tr></thead>
             <tbody>{rows.map((r) => (
-              <tr key={r.id}><td>{r.tgl}</td><td>{r.jam}</td><td><b>{r.siswa}</b></td><td>{r.mapel}</td><td>{r.lokasi}</td><td>{rp(r.fee)}</td>
-                <td><span className={`pt-pill ${r.selesai ? "pt-ok" : "pt-soon"}`}>{r.selesai ? "Selesai" : "Akan datang"}</span></td><td>{!r.selesai && <GantiJadwal sesiId={r.id} />}{r.bisaSelesai && <button className="wr-btn sm wh" onClick={() => selesaikan(r.id)}>Tandai selesai</button>}</td></tr>
+              <tr key={r.id}>
+                <td data-l="Tanggal">{r.tgl}</td><td data-l="Jam">{r.jam}</td><td data-l="Siswa / kelas"><b>{r.siswa}</b></td><td data-l="Mapel">{r.mapel}</td><td data-l="Lokasi">{r.lokasi}</td><td data-l="Honor">{rp(r.fee)}</td>
+                <td data-l="Status"><span className={`pt-pill ${r.selesai ? "pt-ok" : "pt-soon"}`}>{r.selesai ? "Selesai" : "Akan datang"}</span></td>
+                <td className="pt-act">{!r.selesai && <GantiJadwal sesiId={r.id} />}{r.bisaSelesai && <TandaiSelesai id={r.id} />}</td>
+              </tr>
             ))}</tbody>
           </table></div>
         )}
@@ -86,8 +90,8 @@ export default function Portal({ sesi, riwayat, permintaan, nama, bulan }: { ses
           <div className="pt-table-wrap"><table className="pt-table">
             <thead><tr>{["Bulan", "Pertemuan", "Total honor", "Status"].map((h) => <th key={h}>{h.toUpperCase()}</th>)}</tr></thead>
             <tbody>
-              <tr><td><b>{bulan}</b></td><td>{selesai.length} (berjalan)</td><td><b>{rp(pendapatan)}</b></td><td><span className="pt-pill pt-wait">Berjalan</span></td></tr>
-              {riwayat.map(([b, p, t, s]) => <tr key={b}><td>{b}</td><td>{p}</td><td>{t}</td><td><span className="pt-pill pt-ok">{s}</span></td></tr>)}
+              <tr><td data-l="Bulan"><b>{bulan}</b></td><td data-l="Pertemuan">{selesai.length} (berjalan)</td><td data-l="Total honor"><b>{rp(pendapatan)}</b></td><td data-l="Status"><span className="pt-pill pt-wait">Berjalan</span></td></tr>
+              {riwayat.map(([b, p, t, s]) => <tr key={b}><td data-l="Bulan">{b}</td><td data-l="Pertemuan">{p}</td><td data-l="Total honor">{t}</td><td data-l="Status"><span className="pt-pill pt-ok">{s}</span></td></tr>)}
             </tbody>
           </table></div>
         )}

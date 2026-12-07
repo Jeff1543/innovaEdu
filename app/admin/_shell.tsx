@@ -2,6 +2,8 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Plus } from "lucide-react";
 import { AdminSidebar } from "./_sidebar";
+import { MobileNav } from "./MobileNav";
+import { ProfileMenu } from "./ProfileMenu";
 
 export function AdminShell({ active, title, children }: { active: string; title: string; children: ReactNode }) {
   return (
@@ -9,11 +11,9 @@ export function AdminShell({ active, title, children }: { active: string; title:
       <AdminSidebar active={active} />
       <section className="main-content">
         <header className="topbar">
+          <MobileNav />
           <div className="breadcrumb"><Link href="/admin">Dashboard</Link><span>/</span><strong>{title}</strong></div>
-          <div className="topbar-right"><div className="topbar-user">
-            <div className="avatar admin-avatar">A</div>
-            <div className="profile-info"><strong>Administrator</strong><span>Owner</span></div>
-          </div></div>
+          <div className="topbar-right"><ProfileMenu variant="topbar" /></div>
         </header>
         <div className="page-container">{children}</div>
       </section>

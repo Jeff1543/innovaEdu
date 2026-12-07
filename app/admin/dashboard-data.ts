@@ -23,6 +23,7 @@ export async function muatDashboard(rentang = 6) {
     u.sb.from("sesi").select("tanggal,jam_mulai,jam_selesai,mapel,status,pengajar:profiles!sesi_pengajar_id_fkey(nama),siswa:profiles!sesi_siswa_id_fkey(nama,program)").gte("tanggal", `${bulanLalu}-01`).order("jam_mulai"),
     u.sb.from("pembayaran").select("id,tanggal,jumlah,status,keterangan,siswa:profiles!pembayaran_siswa_id_fkey(nama)").gte("tanggal", `${key(y, m - 11)}-01`).order("tanggal", { ascending: false }).order("id", { ascending: false }),
   ]);
+  const { count: pendaftaranBaru } = await u.sb.from("pendaftaran").select("id", { count: "exact", head: true }).eq("status", "baru");
   const sesi: any[] = (sesiRaw ?? []).filter((s: any) => s.status !== "dibatalkan"), bayar: any[] = bayarRaw ?? [];
   const sum = (k: string) => bayar.filter((b) => b.status === "terverifikasi" && b.tanggal.startsWith(k)).reduce((a, b) => a + b.jumlah, 0);
   const aktif = (l: any[]) => l.filter((p) => p.status === "Aktif").length;
@@ -61,6 +62,7 @@ export async function muatDashboard(rentang = 6) {
       date: new Date(`${b.tanggal}T00:00:00Z`).toLocaleDateString("id-ID", { timeZone: "UTC", day: "2-digit", month: "short", year: "numeric" }),
       status: b.status === "terverifikasi" ? "Terverifikasi" : "Menunggu",
     })),
+    notif: { pendaftaranBaru: pendaftaranBaru ?? 0 },
     aktivitas: { terjadwal: hariIni.length, selesai: hariIni.filter((s) => s.status === "selesai").length, menunggu: bayar.filter((b) => b.status === "menunggu").length },
   };
 }

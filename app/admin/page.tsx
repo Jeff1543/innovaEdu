@@ -8,17 +8,17 @@ import {
   ClipboardCheck,
   Wallet,
   Search,
-  Bell,
-  ChevronDown,
   Plus,
   ArrowUpRight,
   ArrowDownRight,
   Clock,
   CreditCard,
-  Menu,
 } from "lucide-react";
 import { AdminSidebar } from "./_sidebar";
 import { RangeMenu } from "./RangeMenu";
+import { MobileNav } from "./MobileNav";
+import { NotifBell } from "./NotifBell";
+import { ProfileMenu } from "./ProfileMenu";
 
 const RENTANG = [3, 6, 12];
 
@@ -35,6 +35,9 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ b
   const d = await muatDashboard(rentang);
   const stats = d.stats.map((s, i) => ({ ...s, ...meta[i] }));
   const { schedules, transactions, chartData } = d;
+  const notif: { label: string; href: string }[] = [];
+  if (d.notif.pendaftaranBaru > 0) notif.push({ label: `${d.notif.pendaftaranBaru} pendaftaran trial baru`, href: "/admin/pendaftaran" });
+  if (d.aktivitas.menunggu > 0) notif.push({ label: `${d.aktivitas.menunggu} pembayaran menunggu verifikasi`, href: "/admin/pembayaran" });
 
   return (
     <main className="dashboard-layout">
@@ -42,10 +45,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ b
 
       <section className="main-content">
         <header className="topbar">
-          <div className="mobile-brand">
-            <Menu size={23} />
-            <strong>InnovaEdu</strong>
-          </div>
+          <MobileNav />
 
           <div className="breadcrumb">
             <span>Halaman</span>
@@ -54,25 +54,14 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ b
           </div>
 
           <div className="topbar-right">
-            <div className="search-box">
+            <form className="search-box" action="/admin/siswa" method="get" role="search">
               <Search size={17} />
-              <input placeholder="Cari sesuatu..." />
-              <span>⌘ K</span>
-            </div>
+              <input name="q" placeholder="Cari siswa..." aria-label="Cari siswa" />
+            </form>
 
-            <button className="icon-button" aria-label="Notifikasi">
-              <Bell size={19} />
-              <span className="notification-dot" />
-            </button>
+            <NotifBell items={notif} />
 
-            <div className="topbar-user">
-              <div className="avatar admin-avatar">A</div>
-              <div className="profile-info">
-                <strong>Administrator</strong>
-                <span>Owner</span>
-              </div>
-              <ChevronDown size={16} />
-            </div>
+            <ProfileMenu variant="topbar" />
           </div>
         </header>
 

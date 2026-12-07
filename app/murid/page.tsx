@@ -4,7 +4,8 @@ import { GraduationCap } from "lucide-react";
 import "../beranda.css";
 import "../portal/portal.css";
 import { requireRole } from "../lib/auth";
-import { jam, permintaanMasuk, tgl } from "../lib/format";
+import { jam, permintaanMasuk, rp, tgl } from "../lib/format";
+import { labelBulan } from "../lib/invoice";
 import { GantiJadwal, Permintaan } from "../_components/Reschedule";
 
 export default async function Murid() {
@@ -14,6 +15,8 @@ export default async function Murid() {
     .eq("siswa_id", u.id).neq("status", "dibatalkan").order("tanggal").order("jam_mulai");
   const rows: any[] = data ?? [];
   const permintaan = await permintaanMasuk(u.sb, u.id);
+  const { data: tagihanData } = await u.sb.from("invoice").select("token,bulan,total").eq("siswa_id", u.id).eq("status", "terkirim").order("bulan", { ascending: false });
+  const tagihan: any[] = tagihanData ?? [];
 
   return (
     <div className="wr">
@@ -27,11 +30,17 @@ export default async function Murid() {
         <div className="pt-table-wrap"><table className="pt-table">
           <thead><tr>{["Tanggal", "Jam", "Mapel", "Pengajar", "Lokasi", "Status", "Aksi"].map((h) => <th key={h}>{h.toUpperCase()}</th>)}</tr></thead>
           <tbody>{rows.map((r) => (
-            <tr key={r.id}><td>{tgl(r.tanggal)}</td><td>{jam(r.jam_mulai, r.jam_selesai)}</td><td><b>{r.mapel}</b></td><td>{r.pengajar?.nama ?? "-"}</td><td>{r.lokasi ?? "-"}</td>
-              <td><span className={`pt-pill ${r.status === "selesai" ? "pt-ok" : "pt-soon"}`}>{r.status === "selesai" ? "Selesai" : "Akan datang"}</span></td>
-              <td>{r.status === "terjadwal" && <GantiJadwal sesiId={r.id} />}</td></tr>
+            <tr key={r.id}><td data-l="Tanggal">{tgl(r.tanggal)}</td><td data-l="Jam">{jam(r.jam_mulai, r.jam_selesai)}</td><td data-l="Mapel"><b>{r.mapel}</b></td><td data-l="Pengajar">{r.pengajar?.nama ?? "-"}</td><td data-l="Lokasi">{r.lokasi ?? "-"}</td>
+              <td data-l="Status"><span className={`pt-pill ${r.status === "selesai" ? "pt-ok" : "pt-soon"}`}>{r.status === "selesai" ? "Selesai" : "Akan datang"}</span></td>
+              <td className="pt-act">{r.status === "terjadwal" && <GantiJadwal sesiId={r.id} />}</td></tr>
           ))}</tbody>
         </table></div>
+        {tagihan.length > 0 && (
+          <section className="iv-tagihan">
+            <h2>Tagihan</h2>
+            <ul>{tagihan.map((t) => <li key={t.token}><a href={`/invoice/${t.token}`}><span>{labelBulan(String(t.bulan).slice(0, 7))}</span><span>{rp(t.total)}</span></a></li>)}</ul>
+          </section>
+        )}
       </main>
     </div>
   );

@@ -5,6 +5,8 @@ import type { FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { simpanSiswa, hapusSiswa } from "../aksi";
 import { AdminSidebar } from "../_sidebar";
+import { MobileNav } from "../MobileNav";
+import { ProfileMenu } from "../ProfileMenu";
 
 import {
   Search,
@@ -45,9 +47,9 @@ const emptyForm = {
 
 type ModalMode = "add" | "edit" | "detail" | null;
 
-export default function StudentPage({ students }: { students: Student[] }) {
+export default function StudentPage({ students, initialQuery = "" }: { students: Student[]; initialQuery?: string }) {
   const router = useRouter();
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState(initialQuery);
   const [levelFilter, setLevelFilter] = useState("Semua Jenjang");
   const [programFilter, setProgramFilter] = useState("Semua Program");
   const [statusFilter, setStatusFilter] = useState("Semua Status");
@@ -201,6 +203,7 @@ export default function StudentPage({ students }: { students: Student[] }) {
 
       <section className="main-content">
         <header className="topbar">
+          <MobileNav />
           <div className="breadcrumb">
             <a href="/admin">Dashboard</a>
             <span>/</span>
@@ -208,13 +211,7 @@ export default function StudentPage({ students }: { students: Student[] }) {
           </div>
 
           <div className="topbar-right">
-            <div className="topbar-user">
-              <div className="avatar admin-avatar">A</div>
-              <div className="profile-info">
-                <strong>Administrator</strong>
-                <span>Owner</span>
-              </div>
-            </div>
+            <ProfileMenu variant="topbar" />
           </div>
         </header>
 
