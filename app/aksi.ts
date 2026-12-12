@@ -64,7 +64,12 @@ export async function tanggapi(id: number, setuju: boolean) {
 export async function selesaikan(id: number, materi?: string) {
   const u = await currentUser();
   if (!u) return "Belum login";
-  const { data, error } = await u.sb.rpc("selesaikan_sesi", { sid: id, teks: (materi ?? "").trim().slice(0, 200) || null });
+  const teks = (materi ?? "").trim().slice(0, 200) || null;
+  let { data, error } = await u.sb.rpc("selesaikan_sesi", { sid: id, teks });
+  // Database yang belum menjalankan update4.sql hanya punya selesaikan_sesi(sid): ulangi tanpa materi supaya penandaan selesai tetap berhasil.
+  if (error && (error.code === "PGRST202" || /schema cache|could not find the function/i.test(error.message))) {
+    ({ data, error } = await u.sb.rpc("selesaikan_sesi", { sid: id }));
+  }
   segarkan();
   return error ? error.message : (data as string);
 }

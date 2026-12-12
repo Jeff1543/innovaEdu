@@ -1,5 +1,5 @@
 "use server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireRole } from "../lib/auth";
 import { supabaseAdmin } from "../lib/supabase/admin";
@@ -98,6 +98,7 @@ export async function simpanPengaturan(f: FormData) {
     nama: f.get("nama"), whatsapp: f.get("whatsapp"), email: f.get("email"), alamat: f.get("alamat"), jam: f.get("jam"),
     batas_ajukan_jam: batas, maks_reschedule: maks, reminder_aktif: f.get("reminder_aktif") === "on",
   }).eq("id", 1);
+  if (!error) { updateTag("pengaturan-publik"); revalidatePath("/"); } // landing langsung memakai data baru
   kembali("/admin/pengaturan", error ? error.message : "Pengaturan disimpan");
 }
 

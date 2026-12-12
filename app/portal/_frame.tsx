@@ -11,7 +11,7 @@ export function PortalFrame({ children, kembali, className = "" }: { children: R
     <div className={`wr ${className}`}>
       <header className="wr-nav"><div className="wr-w"><div className="wr-pill">
         <Link href="/" className="wr-logo"><i><GraduationCap size={20} /></i>InnovaEdu <small className="iv-sub">Portal Pengajar</small></Link>
-        <Link href={kembali.href} className="wr-btn sm wh">{kembali.label}</Link>
+        <Link href={kembali.href} className="wr-btn sm wh iv-back"><span className="iv-back-pendek">‹ Kembali</span><span className="iv-back-panjang">{kembali.label}</span></Link>
       </div></div></header>
       <main className="wr-w iv-main">{children}</main>
     </div>

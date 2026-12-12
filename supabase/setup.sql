@@ -242,7 +242,7 @@ drop function if exists selesaikan_sesi(bigint);
 create or replace function selesaikan_sesi(sid bigint, teks text default null) returns text language plpgsql security definer set search_path = public as $$
 begin
   update sesi set status = 'selesai', materi = coalesce(nullif(btrim(teks), ''), materi)
-    where id = sid and pengajar_id = auth.uid() and status = 'terjadwal' and tanggal <= current_date;
+    where id = sid and pengajar_id = auth.uid() and status = 'terjadwal' and tanggal <= (now() at time zone 'Asia/Jakarta')::date;
   if not found then return 'Sesi belum bisa ditandai selesai'; end if;
   return 'ok';
 end $$;

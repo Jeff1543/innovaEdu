@@ -26,11 +26,14 @@ export default async function Page() {
     mapel: r.mapel as string, lokasi: (r.lokasi ?? "-") as string, fee: r.honor as number,
     selesai: r.status === "selesai", bisaSelesai: r.status === "terjadwal" && r.tanggal <= hari, docs: dokMap[r.id] ?? [],
   }));
+  // Pilihan di tab Dokumentasi: pertemuan selesai 45 hari terakhir (boleh lintas bulan), terbaru di atas
+  const batas = new Date(Date.now() + 7 * 3600e3 - 45 * 86400e3).toISOString().slice(0, 10);
+  const dok = rows.filter((r) => r.status === "selesai" && r.tanggal >= batas).reverse().map((r) => ({ id: r.id as number, label: `${tgl(r.tanggal)} · ${r.siswa?.nama ?? "-"} · ${r.mapel}` }));
   const per: Record<string, [number, number]> = {};
   rows.filter((r) => r.status === "selesai" && !r.tanggal.startsWith(bln)).forEach((r) => {
     const k = r.tanggal.slice(0, 7); per[k] = [(per[k]?.[0] ?? 0) + 1, (per[k]?.[1] ?? 0) + r.honor];
   });
   const riwayat = Object.entries(per).sort().reverse().map(([k, [n, t]]) => [label(k), String(n), "Rp " + new Intl.NumberFormat("id-ID").format(t), "Tercatat"]);
 
-  return <Portal sesi={sesi} riwayat={riwayat} permintaan={await permintaanMasuk(u.sb, u.id)} nama={u.nama} bulan={label(bln)} />;
+  return <Portal dok={dok} sesi={sesi} riwayat={riwayat} permintaan={await permintaanMasuk(u.sb, u.id)} nama={u.nama} bulan={label(bln)} />;
 }

@@ -108,6 +108,15 @@
 .iv-tagihan a { display: flex; justify-content: space-between; gap: 12px; padding: 14px 18px; background: #fff; border: 2px solid var(--ink); border-radius: 16px; font-weight: 800; }
 .iv-tagihan a:hover { background: var(--y); }
 
+/* Tombol kembali di header: beranda.css menyembunyikan semua tombol di dalam .wr-pill pada layar sempit
+   (itu untuk tombol "Daftar Trial" di landing). Di portal tombol ini justru satu-satunya jalan kembali. */
+.iv-back-pendek { display: none; }
+@media (max-width: 860px) {
+  .wr .wr-pill > .wr-btn.iv-back { display: inline-flex; flex: none; }
+  .iv-back-pendek { display: inline; }
+  .iv-back-panjang, .wr-pill .iv-sub { display: none; }
+}
+
 /* tombol kecil melayang (Keluar / pindah role) tidak perlu di halaman periksa invoice */
 .iv-editor ~ [data-roleswitch] { display: none; }
 a.wr-tab { display: inline-block; text-decoration: none; background: var(--y); }
@@ -128,7 +137,7 @@ a.wr-tab { display: inline-block; text-decoration: none; background: var(--y); }
 }
 @media (max-width: 640px) {
   .iv-main { padding: 28px 0 72px; }
-  .iv-sum { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .wr .iv-sum { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .iv-sum span { padding: 0; margin: 0; border: 0; }
   .iv-row { grid-template-columns: 1fr; gap: 14px; padding: 18px; }
   .iv-row > div + div { padding-top: 14px; border-top: 1px solid #eadfca; }
@@ -159,3 +168,11 @@ a.wr-tab { display: inline-block; text-decoration: none; background: var(--y); }
   .iv-paper { padding: 0; border: 0; border-radius: 0; }
   .iv-table tr { break-inside: avoid; }
 }
+
+/* kerangka "memuat" saat pindah halaman */
+.iv-skel { display: grid; gap: 14px; margin-top: 8px; }
+.iv-skel span { display: block; height: 96px; border: 2px solid var(--ink); border-radius: 22px; background: #fff; animation: iv-denyut 1.1s ease-in-out infinite alternate; }
+.iv-skel span.judul { height: 54px; width: min(420px, 80%); border-radius: 16px; margin-bottom: 8px; }
+@keyframes iv-denyut { from { opacity: .45; } to { opacity: 1; } }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .iv-skel span { animation: none; } }

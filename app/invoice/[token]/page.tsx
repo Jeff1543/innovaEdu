@@ -4,7 +4,7 @@ import "../../beranda.css";
 import "../../portal/invoice.css";
 import { InvoiceDoc } from "../../_components/InvoiceDoc";
 import { UUID_RE, kelasLabel, nomorInvoice, type Baris } from "../../lib/invoice";
-import { ambilPengaturan } from "../../lib/pengaturan";
+import { ambilPengaturanPublik } from "../../lib/pengaturan";
 import { supabaseAdmin } from "../../lib/supabase/admin";
 import { CetakButton } from "./CetakButton";
 
@@ -20,7 +20,7 @@ export default async function Page({ params }: { params: Promise<{ token: string
     .select("id,bulan,baris,catatan,status,dikirim_at,dibuat,siswa:profiles!invoice_siswa_id_fkey(nama,level,grade,parent),pengajar:profiles!invoice_pengajar_id_fkey(nama)")
     .eq("token", token).maybeSingle<any>();
   if (!inv) notFound();
-  const cfg = await ambilPengaturan();
+  const cfg = await ambilPengaturanPublik();
 
   return (
     <div className="wr iv-public">

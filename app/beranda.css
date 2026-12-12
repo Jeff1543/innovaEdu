@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap");
-
 html:has(.wr) { scroll-behavior: smooth; }
 .wr { --ink:#1d2b4f; --mut:#5d6785; --bg:#fff8ec; --y:#ffc83d; --c:#ff9b7a; --m:#8fd6b5; --s:#9cc9f5; --l:#cdbdf2;
   background:var(--bg); color:var(--ink); font:400 16px/1.55 Nunito,system-ui,sans-serif; overflow-x:clip; }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Calculator, Check, FlaskConical, Languages, NotebookPen } from "lucide-react";
 
 import "./beranda.css";
-import { ambilPengaturan } from "./lib/pengaturan";
+import { ambilPengaturanPublik } from "./lib/pengaturan";
 import { Navbar, ProgramTabs, Pricing, RegisterForm, StackCards, DayScroll } from "./interactive";
 
 export const metadata: Metadata = {
@@ -27,8 +27,10 @@ const faqs = [
   ["Bagaimana saya tahu perkembangan anak?", "Kehadiran dan catatan belajar dicatat setiap pertemuan, dan ringkasannya dibagikan kepada orang tua secara berkala."],
 ];
 
+export const revalidate = 300; // landing disajikan statis dari CDN, dibangun ulang tiap 5 menit
+
 export default async function Beranda() {
-  const cfg = await ambilPengaturan();
+  const cfg = await ambilPengaturanPublik();
   const tiles = [
     { t: "Matematika", I: Calculator, c: "wr-c" }, { t: "English", I: Languages, c: "wr-s" },
     { t: "IPA", I: FlaskConical, c: "wr-m" }, { t: "PR & Ujian", I: NotebookPen, c: "wr-l" },

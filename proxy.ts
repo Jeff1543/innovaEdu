@@ -14,7 +14,7 @@ export async function proxy(request: NextRequest) {
       },
     },
   });
-  await sb.auth.getUser();
+  await sb.auth.getClaims(); // menyegarkan token bila perlu; tanpa panggilan ke server Auth selama token masih berlaku
   return res;
 }
 

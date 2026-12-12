@@ -15,7 +15,7 @@ type Sesi = { id: number; tgl: string; jam: string; siswa: string; mapel: string
 
 const rp = (n: number) => "Rp " + new Intl.NumberFormat("id-ID").format(n);
 
-export default function Portal({ sesi, riwayat, permintaan, nama, bulan }: { sesi: Sesi[]; riwayat: string[][]; permintaan: Req[]; nama: string; bulan: string }) {
+export default function Portal({ sesi, dok, riwayat, permintaan, nama, bulan }: { sesi: Sesi[]; dok: { id: number; label: string }[]; riwayat: string[][]; permintaan: Req[]; nama: string; bulan: string }) {
   const router = useRouter();
   const [msg, setMsg] = useState("");
   const rows = sesi;
@@ -100,18 +100,21 @@ export default function Portal({ sesi, riwayat, permintaan, nama, bulan }: { ses
           <>
             <form className="pt-up" onSubmit={upload}>
               <label>Sesi yang didokumentasikan
-                <select value={sel} onChange={(e) => setSel(e.target.value)} required>
-                  <option value="">Pilih sesi…</option>
-                  {selesai.map((r) => <option key={r.id} value={r.id}>{r.tgl} · {r.siswa} · {r.mapel}</option>)}
+                <select value={sel} onChange={(e) => setSel(e.target.value)} required disabled={dok.length === 0}>
+                  <option value="">{dok.length ? "Pilih sesi…" : "Belum ada pertemuan selesai"}</option>
+                  {dok.map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}
                 </select>
               </label>
+              {dok.length === 0 && (
+                <p className="iv-warn box">Dokumentasi bisa diunggah untuk pertemuan yang sudah ditandai selesai (45 hari terakhir). Tandai dulu di tab Jadwal mengajar. <button type="button" className="iv-link" onClick={() => setTab("jadwal")}>Buka Jadwal mengajar</button></p>
+              )}
               <label className="pt-drop">
                 <UploadCloud size={30} />
                 <span>{files.length ? `${files.length} foto dipilih` : "Klik untuk pilih foto kegiatan"}</span>
                 <input type="file" accept="image/*" multiple onChange={(e) => setFiles(Array.from(e.target.files ?? []))} />
               </label>
               <label>Catatan<textarea name="note" rows={3} placeholder="Materi yang dibahas, perkembangan siswa" /></label>
-              <button className="wr-btn" type="submit">Upload dokumentasi</button>
+              <button className="wr-btn" type="submit" disabled={dok.length === 0}>Upload dokumentasi</button>
               {msg && <small style={{ fontWeight: 700 }}>{msg}</small>}
             </form>
             <div className="pt-docs">
